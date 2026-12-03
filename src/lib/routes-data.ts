@@ -1,0 +1,58 @@
+/**
+ * The client's fixed price list: İzmir Adnan Menderes Airport <-> destination, in TL, for the Mercedes Vito.
+ * Used ONLY to seed the database the first time. After that every price is edited in /admin.
+ * Other vehicles have no price yet; they show "ask for a price" until the admin enters one.
+ */
+export const VITO_PRICE_LIST: { name: string; price: number }[] = [
+  { name: "Aliağa", price: 4000 },
+  { name: "Alsancak", price: 1750 },
+  { name: "Balçova", price: 1800 },
+  { name: "Bayraklı", price: 2000 },
+  { name: "Bergama", price: 6000 },
+  { name: "Bornova", price: 2000 },
+  { name: "Çeşme", price: 4000 },
+  { name: "Çeşme Alaçatı", price: 4000 },
+  { name: "Çeşme Ilıca", price: 4000 },
+  { name: "Çiğli", price: 2500 },
+  { name: "Didim", price: 6000 },
+  { name: "Dikili", price: 6000 },
+  { name: "Foça", price: 4000 },
+  { name: "Gümüldür", price: 3500 },
+  { name: "Güzelbahçe", price: 2750 },
+  { name: "Karaburun", price: 5000 },
+  { name: "Karşıyaka", price: 2500 },
+  { name: "Konak", price: 1750 },
+  { name: "Kuşadası", price: 3500 },
+  { name: "Kuşadası Davutlar", price: 4000 },
+  { name: "Kuşadası Pamucak", price: 3500 },
+  { name: "Özdere", price: 3500 },
+  { name: "Seferihisar", price: 3500 },
+  { name: "Selçuk", price: 3500 },
+  { name: "Sığacık", price: 3500 },
+  { name: "Şirince", price: 4000 },
+  { name: "Torbalı", price: 2500 },
+  { name: "Urla", price: 3500 },
+  { name: "Ayvalık", price: 7000 },
+  { name: "Edremit", price: 9000 },
+  { name: "Güzelçamlı", price: 4500 },
+  { name: "Manisa", price: 3000 },
+  { name: "Denizli Pamukkale", price: 10000 },
+  { name: "Aydın", price: 4000 },
+  { name: "Marmaris", price: 13000 },
+  { name: "Fethiye", price: 14000 },
+  { name: "Menemen", price: 3000 },
+  { name: "Bodrum", price: 10000 },
+  { name: "Altınoluk", price: 11000 },
+  { name: "Akbük", price: 6000 },
+  { name: "Dalyan", price: 4000 },
+  { name: "Akçay", price: 10000 },
+  { name: "Altınova", price: 7000 },
+  { name: "Burhaniye", price: 8750 },
+  { name: "Soğucak", price: 3750 },
+  { name: "Çiftlikköy", price: 4000 },
+  { name: "Mordoğan", price: 4500 },
+  { name: "Ildır", price: 4000 },
+];
+
+/** Shown as quick links on the home page. Must match names above. */
+export const POPULAR_DESTINATIONS = ["Alsancak", "Konak", "Çeşme", "Çeşme Alaçatı", "Kuşadası", "Bodrum"];

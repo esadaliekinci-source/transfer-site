@@ -1,0 +1,67 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
+
+model Vehicle {
+  id              String    @id @default(cuid())
+  name            String
+  capacity        Int
+  luggageCapacity Int
+  basePrice       Int
+  pricePerKm      Float
+  minimumPrice    Int
+  image           String
+  active          Boolean   @default(true)
+  sortOrder       Int       @default(0)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  bookings        Booking[]
+}
+
+model Booking {
+  id              String        @id @default(cuid())
+  customerName    String
+  phone           String
+  email           String
+  fromAddress     String
+  toAddress       String
+  fromLat         Float
+  fromLng         Float
+  toLat           Float
+  toLng           Float
+  pickupAddress   String
+  dropoffAddress  String
+  distanceKm      Float
+  durationSeconds Int
+  date            String
+  time            String
+  passengerCount  Int
+  luggageCount    Int
+  vehicleId       String?
+  vehicleName     String
+  price           Int
+  status          BookingStatus @default(PENDING)
+  flightNumber    String        @default("")
+  note            String        @default("")
+  locale          String        @default("tr")
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  vehicle Vehicle? @relation(fields: [vehicleId], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt])
+  @@index([date])
+}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" fill="none">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E3B63"/><stop offset="1" stop-color="#0D1430"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F0DCA0"/><stop offset="1" stop-color="#A77F2E"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A9BDF0" stop-opacity=".6"/><stop offset="1" stop-color="#34447A" stop-opacity=".6"/></linearGradient>
+  </defs>
+  <ellipse cx="242" cy="186" rx="205" ry="9" fill="#000" opacity=".4"/>
+  <path d="M44 150V138C44 128 52 122 70 119L128 108L160 78C168 70 178 66 190 66H290C304 66 316 71 326 80L356 106L412 114C430 117 440 126 440 138V150C440 156 436 160 430 160H54C48 160 44 156 44 150Z" fill="url(#body)" stroke="url(#gold)" stroke-width="2"/>
+  <path d="M150 106L170 82C174 78 180 76 186 76H232V106Z" fill="url(#glass)"/>
+  <path d="M242 76H290C298 76 305 79 311 84L334 106H242Z" fill="url(#glass)"/>
+  <path d="M62 130H426" stroke="url(#gold)" stroke-opacity=".55" stroke-width="1.5"/>
+  <rect x="408" y="120" width="22" height="7" rx="3.5" fill="#F0DCA0"/>
+  <rect x="48" y="124" width="16" height="7" rx="3.5" fill="#C0392B"/>
+  <g><circle cx="130" cy="160" r="27" fill="#070B16" stroke="url(#gold)" stroke-width="3"/><circle cx="130" cy="160" r="12" fill="#1A2342" stroke="#D4AF5A" stroke-width="2"/></g>
+  <g><circle cx="354" cy="160" r="27" fill="#070B16" stroke="url(#gold)" stroke-width="3"/><circle cx="354" cy="160" r="12" fill="#1A2342" stroke="#D4AF5A" stroke-width="2"/></g>
+</svg>

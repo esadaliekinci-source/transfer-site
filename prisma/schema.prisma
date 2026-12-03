@@ -1,0 +1,83 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
+
+model Vehicle {
+  id              String    @id @default(cuid())
+  name            String
+  capacity        Int
+  luggageCapacity Int
+  image           String
+  active          Boolean   @default(true)
+  sortOrder       Int       @default(0)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  bookings        Booking[]
+  prices          RoutePrice[]
+}
+
+/// A place reachable from / to the airport at a fixed price (e.g. "Çeşme").
+model Destination {
+  id        String       @id @default(cuid())
+  name      String       @unique
+  active    Boolean      @default(true)
+  sortOrder Int          @default(0)
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+  prices    RoutePrice[]
+}
+
+/// Fixed price (TL) of one vehicle for one destination. No row = no online price for that vehicle.
+model RoutePrice {
+  id            String      @id @default(cuid())
+  destinationId String
+  vehicleId     String
+  price         Int
+  destination   Destination @relation(fields: [destinationId], references: [id], onDelete: Cascade)
+  vehicle       Vehicle     @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+
+  @@unique([destinationId, vehicleId])
+  @@index([vehicleId])
+}
+
+model Booking {
+  id              String        @id @default(cuid())
+  customerName    String
+  phone           String
+  email           String
+  fromAddress     String
+  toAddress       String
+  pickupAddress   String
+  dropoffAddress  String
+  date            String
+  time            String
+  passengerCount  Int
+  luggageCount    Int
+  vehicleId       String?
+  vehicleName     String
+  price           Int
+  status          BookingStatus @default(PENDING)
+  flightNumber    String        @default("")
+  note            String        @default("")
+  locale          String        @default("tr")
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  vehicle Vehicle? @relation(fields: [vehicleId], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt])
+  @@index([date])
+}
